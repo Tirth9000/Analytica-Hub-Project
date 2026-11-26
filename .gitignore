@@ -8,3 +8,5 @@ auth_app/migrations/
 auth_app/__pycache__/
 
 analytica_project/__pycache__/
+analytica_app/templatetags/__pycache__
+utility/__pycache__

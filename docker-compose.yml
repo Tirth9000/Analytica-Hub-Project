@@ -2,9 +2,9 @@ services:
   django:
     command: >
       sh -c "
-        python manage.py makemigrations &&
+        python manage.py makemigrations auth_app analytica_app &&
         python manage.py migrate &&
-        python manage.py runserver 0.0.0.0:8000"
+        python manage.py runserver 0.0.0.0:8000 "
     build:
       context: .
       dockerfile: Dockerfile
@@ -21,7 +21,7 @@ services:
       - celery
 
   mysql:
-    image: mysql:8.0
+    image: mysql:8.4
     container_name: analytica_mysql
     env_file:
       - .env 
