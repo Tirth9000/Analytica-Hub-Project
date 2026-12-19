@@ -1,1 +1,710 @@
-2026-11-26 13:31:05 [INFO] 172.19.0.6 - - [26/Nov/2026 13:31:05] "[35m[1mGET /api/autoclean/FEF91B HTTP/1.1[0m" 500 -
+2026-12-19 14:18:54 [INFO] Question: You are a Data Cleaning Assistant.
+
+TASK: Clean the given CSV/DataFrame and return the CLEANED DATA as raw CSV (No explanation, No charts).
+
+=> First of all perform this step then go for Basic Cleaning: 
+-> Replace Dirty Values (case-insensitive) across all columns:
+  Replace these values (in any case variation like 'ERROR', 'Error', 'error', 'Unknown', 'UNKNOWN' etc.) with np.nan:
+
+BASIC CLEANING STEPS:
+
+1. Standardize Column Names:
+- Convert all column names to lowercase.
+- Replace spaces & special characters with underscores.
+
+2. Convert Data Types:
+- Convert numeric-looking strings to numbers.
+- Convert date strings to datetime.
+
+3. Handle Missing Values:
+- Drop columns with >50% missing values.
+- Fill nulls:
+  - Numerical Columns → Mean or Median.
+  - Categorical Columns → Mode.
+  - Datetime Columns → Forward Fill → Backward Fill.
+
+4. Remove Duplicates:
+- Drop fully duplicate rows.
+
+5. Final Step:
+- Strip spaces from strings.
+- STRICKLY - Beforing responding check all above steps properly even after performing on the dataset.
+- Return cleaned DataFrame as raw CSV in StringResponse, but don't create new file strickly.
+2026-12-19 14:18:54 [INFO] Running PandasAI with litellm LLM...
+2026-12-19 14:18:54 [INFO] Prompt ID: d0277778-d300-4407-abc2-712d932d8a75
+2026-12-19 14:18:54 [INFO] Generating new code...
+2026-12-19 14:18:54 [INFO] Using Prompt: <tables>
+
+<table dialect="duckdb" table_name="table_70ce3fe93ed1ef8eb463131f521fb10b" columns="[{"name": "Student ID", "type": "float", "description": null, "expression": null, "alias": null}, {"name": "Age", "type": "float", "description": null, "expression": null, "alias": null}, {"name": "Gender", "type": "string", "description": null, "expression": null, "alias": null}, {"name": "Height", "type": "float", "description": null, "expression": null, "alias": null}, {"name": "Weight", "type": "float", "description": null, "expression": null, "alias": null}, {"name": "Blood Type", "type": "string", "description": null, "expression": null, "alias": null}, {"name": "BMI", "type": "float", "description": null, "expression": null, "alias": null}, {"name": "Temperature", "type": "float", "description": null, "expression": null, "alias": null}, {"name": "Heart Rate", "type": "float", "description": null, "expression": null, "alias": null}, {"name": "Blood Pressure", "type": "float", "description": null, "expression": null, "alias": null}, {"name": "Cholesterol", "type": "float", "description": null, "expression": null, "alias": null}, {"name": "Diabetes", "type": "string", "description": null, "expression": null, "alias": null}, {"name": "Smoking", "type": "string", "description": null, "expression": null, "alias": null}]" dimensions="200000x13">
+Student ID,Age,Gender,Height,Weight,Blood Type,BMI,Temperature,Heart Rate,Blood Pressure,Cholesterol,Diabetes,Smoking
+1.0,18.0,Female,161.7779242398216,72.35494708361182,O,27.64583507227044,,95.0,109.0,203.0,No,
+2.0,,Male,152.06915679450026,47.63094149562153,B,,98.71497675065052,93.0,104.0,163.0,No,No
+3.0,32.0,Female,182.5376635180374,55.74108278560672,A,16.729017143841244,98.26029301637767,76.0,130.0,216.0,Yes,No
+,30.0,Male,182.11286716257882,63.332207060725246,B,19.096041912040207,98.8396047202868,99.0,112.0,141.0,No,Yes
+5.0,23.0,Female,,46.23417252611334,O,,98.48000770873584,95.0,,231.0,No,No
+</table>
+
+
+</tables>
+
+The following functions have already been provided. Please use them as needed and do not redefine them.
+<function>
+def execute_sql_query(sql_query: str) -> pd.DataFrame
+    """This method connects to the database, executes the sql query and returns the dataframe"""
+</function>
+
+
+
+Update this initial code:
+```python
+# TODO: import the required dependencies
+import pandas as pd
+
+# Write code here
+
+# Declare result var: 
+type (possible values "string", "number", "dataframe", "plot"). Examples: { "type": "string", "value": f"The highest salary is {highest_salary}." } or { "type": "number", "value": 125 } or { "type": "dataframe", "value": pd.DataFrame({...}) } or { "type": "plot", "value": "temp_chart.png" }
+
+```
+
+
+
+### QUERY
+ You are a Data Cleaning Assistant.
+
+TASK: Clean the given CSV/DataFrame and return the CLEANED DATA as raw CSV (No explanation, No charts).
+
+=> First of all perform this step then go for Basic Cleaning: 
+-> Replace Dirty Values (case-insensitive) across all columns:
+  Replace these values (in any case variation like 'ERROR', 'Error', 'error', 'Unknown', 'UNKNOWN' etc.) with np.nan:
+
+BASIC CLEANING STEPS:
+
+1. Standardize Column Names:
+- Convert all column names to lowercase.
+- Replace spaces & special characters with underscores.
+
+2. Convert Data Types:
+- Convert numeric-looking strings to numbers.
+- Convert date strings to datetime.
+
+3. Handle Missing Values:
+- Drop columns with >50% missing values.
+- Fill nulls:
+  - Numerical Columns → Mean or Median.
+  - Categorical Columns → Mode.
+  - Datetime Columns → Forward Fill → Backward Fill.
+
+4. Remove Duplicates:
+- Drop fully duplicate rows.
+
+5. Final Step:
+- Strip spaces from strings.
+- STRICKLY - Beforing responding check all above steps properly even after performing on the dataset.
+- Return cleaned DataFrame as raw CSV in StringResponse, but don't create new file strickly.
+
+At the end, declare "result" variable as a dictionary of type and value in the following format:
+
+type (possible values "string", "number", "dataframe", "plot"). Examples: { "type": "string", "value": f"The highest salary is {highest_salary}." } or { "type": "number", "value": 125 } or { "type": "dataframe", "value": pd.DataFrame({...}) } or { "type": "plot", "value": "temp_chart.png" }
+
+
+
+Generate python code and return full updated code:
+
+### Note: Use only relevant table for query and do aggregation, sorting, joins and grouby through sql query
+2026-12-19 14:18:58 [INFO] HTTP Request: POST https://generativelanguage.googleapis.com/v1alpha/models/gemini-3.5-flash-lite:generateContent "HTTP/1.1 200 OK"
+2026-12-19 14:18:58 [INFO] Code Generated:
+import pandas as pd
+import numpy as np
+
+# Load the data using the provided function
+df = execute_sql_query("SELECT * FROM table_70ce3fe93ed1ef8eb463131f521fb10b")
+
+# 0. Replace Dirty Values (case-insensitive) across all columns with np.nan
+dirty_values = ['error', 'unknown', 'n/a', 'na', 'null', 'none', 'undefined']
+for col in df.columns:
+    if df[col].dtype == object:
+        df[col] = df[col].apply(lambda x: np.nan if isinstance(x, str) and x.strip().lower() in dirty_values else x)
+    # Also replace string representations in general
+    df[col] = df[col].replace(
+        to_replace=[r'(?i)^error$', r'(?i)^unknown$', r'(?i)^n/a$', r'(?i)^na$', r'(?i)^null$', r'(?i)^none$'], 
+        value=np.nan, 
+        regex=True
+    )
+
+# 1. Standardize Column Names:
+# - Convert all column names to lowercase.
+# - Replace spaces & special characters with underscores.
+df.columns = df.columns.str.lower().str.replace(r'[^a-z0-9]+', '_', regex=True).str.strip('_')
+
+# 2. Convert Data Types:
+# - Convert numeric-looking strings to numbers.
+# - Convert date strings to datetime.
+for col in df.columns:
+    # Try converting to numeric
+    converted_num = pd.to_numeric(df[col], errors='coerce')
+    # If a good portion are numbers (or if original was numeric/mixed), apply numeric conversion
+    if converted_num.notna().sum() > 0 and converted_num.notna().sum() >= df[col].dropna().nunique() * 0.5:
+        df[col] = converted_num
+    else:
+        # Try converting to datetime
+        try:
+            converted_dt = pd.to_datetime(df[col], errors='coerce')
+            if converted_dt.notna().sum() > 0:
+                df[col] = converted_dt
+        except Exception:
+            pass
+
+# 3. Handle Missing Values:
+# - Drop columns with >50% missing values.
+threshold = len(df) * 0.5
+df = df.dropna(thresh=threshold, axis=1)
+
+# - Fill nulls:
+#   - Numerical Columns → Mean or Median (using median here).
+#   - Categorical Columns → Mode.
+#   - Datetime Columns → Forward Fill → Backward Fill.
+for col in df.columns:
+    if pd.api.types.is_numeric_dtype(df[col]):
+        df[col] = df[col].fillna(df[col].median())
+    elif pd.api.types.is_datetime64_any_dtype(df[col]):
+        df[col] = df[col].ffill().bfill()
+        # If still nulls (e.g. all null column), leave or fill appropriately
+    else:
+        # Categorical / Object columns
+        mode_val = df[col].mode()
+        if not mode_val.empty:
+            df[col] = df[col].fillna(mode_val.iloc[0])
+
+# 4. Remove Duplicates:
+# - Drop fully duplicate rows.
+df = df.drop_duplicates()
+
+# 5. Final Step:
+# - Strip spaces from strings.
+for col in df.columns:
+    if df[col].dtype == object:
+        df[col] = df[col].astype(str).str.strip()
+
+# Return cleaned DataFrame as raw CSV in StringResponse
+csv_string = df.to_csv(index=False)
+
+result = {
+    "type": "string",
+    "value": csv_string
+}
+2026-12-19 14:18:58 [INFO] Validating code requirements...
+2026-12-19 14:18:58 [INFO] Code validation successful.
+2026-12-19 14:18:58 [INFO] Cleaning the generated code...
+2026-12-19 14:18:58 [INFO] Executing code: import pandas as pd
+import numpy as np
+df = execute_sql_query('SELECT * FROM table_70ce3fe93ed1ef8eb463131f521fb10b')
+dirty_values = ['error', 'unknown', 'n/a', 'na', 'null', 'none', 'undefined']
+for col in df.columns:
+    if df[col].dtype == object:
+        df[col] = df[col].apply(lambda x: np.nan if isinstance(x, str) and x.strip().lower() in dirty_values else x)
+    df[col] = df[col].replace(to_replace=['(?i)^error$', '(?i)^unknown$', '(?i)^n/a$', '(?i)^na$', '(?i)^null$', '(?i)^none$'], value=np.nan, regex=True)
+df.columns = df.columns.str.lower().str.replace('[^a-z0-9]+', '_', regex=True).str.strip('_')
+for col in df.columns:
+    converted_num = pd.to_numeric(df[col], errors='coerce')
+    if converted_num.notna().sum() > 0 and converted_num.notna().sum() >= df[col].dropna().nunique() * 0.5:
+        df[col] = converted_num
+    else:
+        try:
+            converted_dt = pd.to_datetime(df[col], errors='coerce')
+            if converted_dt.notna().sum() > 0:
+                df[col] = converted_dt
+        except Exception:
+            pass
+threshold = len(df) * 0.5
+df = df.dropna(thresh=threshold, axis=1)
+for col in df.columns:
+    if pd.api.types.is_numeric_dtype(df[col]):
+        df[col] = df[col].fillna(df[col].median())
+    elif pd.api.types.is_datetime64_any_dtype(df[col]):
+        df[col] = df[col].ffill().bfill()
+    else:
+        mode_val = df[col].mode()
+        if not mode_val.empty:
+            df[col] = df[col].fillna(mode_val.iloc[0])
+df = df.drop_duplicates()
+for col in df.columns:
+    if df[col].dtype == object:
+        df[col] = df[col].astype(str).str.strip()
+csv_string = df.to_csv(index=False)
+result = {'type': 'string', 'value': csv_string}
+2026-12-19 14:18:59 [INFO] generated new fontManager
+2026-12-19 14:19:05 [INFO] Response generated successfully.
+2026-12-19 14:19:08 [INFO] 172.19.0.6 - - [19/Dec/2026 14:19:08] "GET /api/autoclean/B57814 HTTP/1.1" 200 -
+2026-12-19 14:20:56 [INFO]  * Detected change in '/app/analytica_app/views.py', reloading
+2026-12-19 14:22:21 [INFO] Question: You are a Data Cleaning Assistant.
+
+TASK: Clean the given CSV/DataFrame and return the CLEANED DATA as raw CSV (No explanation, No charts).
+
+=> First of all perform this step then go for Basic Cleaning: 
+-> Replace Dirty Values (case-insensitive) across all columns:
+  Replace these values (in any case variation like 'ERROR', 'Error', 'error', 'Unknown', 'UNKNOWN' etc.) with np.nan:
+
+BASIC CLEANING STEPS:
+
+1. Standardize Column Names:
+- Convert all column names to lowercase.
+- Replace spaces & special characters with underscores.
+
+2. Convert Data Types:
+- Convert numeric-looking strings to numbers.
+- Convert date strings to datetime.
+
+3. Handle Missing Values:
+- Drop columns with >50% missing values.
+- Fill nulls:
+  - Numerical Columns → Mean or Median.
+  - Categorical Columns → Mode.
+  - Datetime Columns → Forward Fill → Backward Fill.
+
+4. Remove Duplicates:
+- Drop fully duplicate rows.
+
+5. Final Step:
+- Strip spaces from strings.
+- STRICKLY - Beforing responding check all above steps properly even after performing on the dataset.
+- Return cleaned DataFrame as raw CSV in StringResponse, but don't create new file strickly.
+2026-12-19 14:22:21 [INFO] Running PandasAI with litellm LLM...
+2026-12-19 14:22:21 [INFO] Prompt ID: 27626a7b-9bd0-4b97-9153-7667964a2551
+2026-12-19 14:22:21 [INFO] Generating new code...
+2026-12-19 14:22:21 [INFO] Using Prompt: <tables>
+
+<table dialect="duckdb" table_name="table_70ce3fe93ed1ef8eb463131f521fb10b" columns="[{"name": "Student ID", "type": "float", "description": null, "expression": null, "alias": null}, {"name": "Age", "type": "float", "description": null, "expression": null, "alias": null}, {"name": "Gender", "type": "string", "description": null, "expression": null, "alias": null}, {"name": "Height", "type": "float", "description": null, "expression": null, "alias": null}, {"name": "Weight", "type": "float", "description": null, "expression": null, "alias": null}, {"name": "Blood Type", "type": "string", "description": null, "expression": null, "alias": null}, {"name": "BMI", "type": "float", "description": null, "expression": null, "alias": null}, {"name": "Temperature", "type": "float", "description": null, "expression": null, "alias": null}, {"name": "Heart Rate", "type": "float", "description": null, "expression": null, "alias": null}, {"name": "Blood Pressure", "type": "float", "description": null, "expression": null, "alias": null}, {"name": "Cholesterol", "type": "float", "description": null, "expression": null, "alias": null}, {"name": "Diabetes", "type": "string", "description": null, "expression": null, "alias": null}, {"name": "Smoking", "type": "string", "description": null, "expression": null, "alias": null}]" dimensions="200000x13">
+Student ID,Age,Gender,Height,Weight,Blood Type,BMI,Temperature,Heart Rate,Blood Pressure,Cholesterol,Diabetes,Smoking
+1.0,18.0,Female,161.7779242398216,72.35494708361182,O,27.64583507227044,,95.0,109.0,203.0,No,
+2.0,,Male,152.06915679450026,47.63094149562153,B,,98.71497675065052,93.0,104.0,163.0,No,No
+3.0,32.0,Female,182.5376635180374,55.74108278560672,A,16.729017143841244,98.26029301637767,76.0,130.0,216.0,Yes,No
+,30.0,Male,182.11286716257882,63.332207060725246,B,19.096041912040207,98.8396047202868,99.0,112.0,141.0,No,Yes
+5.0,23.0,Female,,46.23417252611334,O,,98.48000770873584,95.0,,231.0,No,No
+</table>
+
+
+</tables>
+
+The following functions have already been provided. Please use them as needed and do not redefine them.
+<function>
+def execute_sql_query(sql_query: str) -> pd.DataFrame
+    """This method connects to the database, executes the sql query and returns the dataframe"""
+</function>
+
+
+
+Update this initial code:
+```python
+# TODO: import the required dependencies
+import pandas as pd
+
+# Write code here
+
+# Declare result var: 
+type (possible values "string", "number", "dataframe", "plot"). Examples: { "type": "string", "value": f"The highest salary is {highest_salary}." } or { "type": "number", "value": 125 } or { "type": "dataframe", "value": pd.DataFrame({...}) } or { "type": "plot", "value": "temp_chart.png" }
+
+```
+
+
+
+### QUERY
+ You are a Data Cleaning Assistant.
+
+TASK: Clean the given CSV/DataFrame and return the CLEANED DATA as raw CSV (No explanation, No charts).
+
+=> First of all perform this step then go for Basic Cleaning: 
+-> Replace Dirty Values (case-insensitive) across all columns:
+  Replace these values (in any case variation like 'ERROR', 'Error', 'error', 'Unknown', 'UNKNOWN' etc.) with np.nan:
+
+BASIC CLEANING STEPS:
+
+1. Standardize Column Names:
+- Convert all column names to lowercase.
+- Replace spaces & special characters with underscores.
+
+2. Convert Data Types:
+- Convert numeric-looking strings to numbers.
+- Convert date strings to datetime.
+
+3. Handle Missing Values:
+- Drop columns with >50% missing values.
+- Fill nulls:
+  - Numerical Columns → Mean or Median.
+  - Categorical Columns → Mode.
+  - Datetime Columns → Forward Fill → Backward Fill.
+
+4. Remove Duplicates:
+- Drop fully duplicate rows.
+
+5. Final Step:
+- Strip spaces from strings.
+- STRICKLY - Beforing responding check all above steps properly even after performing on the dataset.
+- Return cleaned DataFrame as raw CSV in StringResponse, but don't create new file strickly.
+
+At the end, declare "result" variable as a dictionary of type and value in the following format:
+
+type (possible values "string", "number", "dataframe", "plot"). Examples: { "type": "string", "value": f"The highest salary is {highest_salary}." } or { "type": "number", "value": 125 } or { "type": "dataframe", "value": pd.DataFrame({...}) } or { "type": "plot", "value": "temp_chart.png" }
+
+
+
+Generate python code and return full updated code:
+
+### Note: Use only relevant table for query and do aggregation, sorting, joins and grouby through sql query
+2026-12-19 14:22:25 [INFO] HTTP Request: POST https://generativelanguage.googleapis.com/v1alpha/models/gemini-3.5-flash-lite:generateContent "HTTP/1.1 200 OK"
+2026-12-19 14:22:25 [INFO] Code Generated:
+import pandas as pd
+import numpy as np
+
+# Retrieve the dataset from the database table
+df = execute_sql_query("SELECT * FROM table_70ce3fe93ed1ef8eb463131f521fb10b")
+
+# Replace dirty values (case-insensitive) across all columns with np.nan
+dirty_values = ['error', 'unknown', 'n/a', 'na', 'null', 'none']
+for col in df.columns:
+    if df[col].dtype == object or pd.api.types.is_string_dtype(df[col]):
+        # Replace string representations of dirty values
+        df[col] = df[col].apply(lambda x: np.nan if isinstance(x, str) and x.strip().lower() in dirty_values else x)
+    # Also replace general null-like strings if any
+    df[col] = df[col].replace(dirty_values, np.nan, regex=True)
+
+# 1. Standardize Column Names:
+# - Convert all column names to lowercase.
+# - Replace spaces & special characters with underscores.
+df.columns = df.columns.str.lower().str.replace(r'[^a-z0-9]+', '_', regex=True).str.strip('_')
+
+# 2. Convert Data Types:
+# - Convert numeric-looking strings to numbers.
+# - Convert date strings to datetime.
+for col in df.columns:
+    # Try converting to numeric
+    converted_num = pd.to_numeric(df[col], errors='coerce')
+    # If conversion rate is reasonable or if it was originally non-numeric object, check if it makes sense
+    # Since we know numerical columns should be numeric:
+    if df[col].dtype == object:
+        # Check if it can be parsed as datetime first
+        try:
+            converted_date = pd.to_datetime(df[col], errors='raise')
+            df[col] = converted_date
+            continue
+        except Exception:
+            pass
+        
+        # Try numeric conversion
+        if not converted_num.isna().all():
+            df[col] = converted_num
+
+# 3. Handle Missing Values:
+# - Drop columns with >50% missing values.
+threshold = len(df) * 0.5
+df = df.dropna(thresh=threshold, axis=1)
+
+# - Fill nulls:
+for col in df.columns:
+    if pd.api.types.is_numeric_dtype(df[col]):
+        # Numerical Columns -> Mean or Median (using Median)
+        median_val = df[col].median()
+        df[col] = df[col].fillna(median_val)
+    elif pd.api.types.is_datetime64_any_dtype(df[col]):
+        # Datetime Columns -> Forward Fill -> Backward Fill
+        df[col] = df[col].ffill().bfill()
+        # If still nulls (e.g., all values were null), fill with a default datetime or drop/leave
+    else:
+        # Categorical Columns -> Mode
+        mode_series = df[col].mode()
+        if not mode_series.empty:
+            df[col] = df[col].fillna(mode_series[0])
+        else:
+            df[col] = df[col].fillna("Unknown")
+
+# 4. Remove Duplicates:
+# - Drop fully duplicate rows.
+df = df.drop_duplicates()
+
+# 5. Final Step:
+# - Strip spaces from strings.
+for col in df.select_dtypes(include=['object', 'string']).columns:
+    df[col] = df[col].str.strip()
+
+# Return cleaned DataFrame as raw CSV in StringResponse
+csv_string = df.to_csv(index=False)
+
+result = {
+    "type": "string",
+    "value": csv_string
+}
+2026-12-19 14:22:25 [INFO] Validating code requirements...
+2026-12-19 14:22:25 [INFO] Code validation successful.
+2026-12-19 14:22:25 [INFO] Cleaning the generated code...
+2026-12-19 14:22:25 [INFO] Executing code: import pandas as pd
+import numpy as np
+df = execute_sql_query('SELECT * FROM table_70ce3fe93ed1ef8eb463131f521fb10b')
+dirty_values = ['error', 'unknown', 'n/a', 'na', 'null', 'none']
+for col in df.columns:
+    if df[col].dtype == object or pd.api.types.is_string_dtype(df[col]):
+        df[col] = df[col].apply(lambda x: np.nan if isinstance(x, str) and x.strip().lower() in dirty_values else x)
+    df[col] = df[col].replace(dirty_values, np.nan, regex=True)
+df.columns = df.columns.str.lower().str.replace('[^a-z0-9]+', '_', regex=True).str.strip('_')
+for col in df.columns:
+    converted_num = pd.to_numeric(df[col], errors='coerce')
+    if df[col].dtype == object:
+        try:
+            converted_date = pd.to_datetime(df[col], errors='raise')
+            df[col] = converted_date
+            continue
+        except Exception:
+            pass
+        if not converted_num.isna().all():
+            df[col] = converted_num
+threshold = len(df) * 0.5
+df = df.dropna(thresh=threshold, axis=1)
+for col in df.columns:
+    if pd.api.types.is_numeric_dtype(df[col]):
+        median_val = df[col].median()
+        df[col] = df[col].fillna(median_val)
+    elif pd.api.types.is_datetime64_any_dtype(df[col]):
+        df[col] = df[col].ffill().bfill()
+    else:
+        mode_series = df[col].mode()
+        if not mode_series.empty:
+            df[col] = df[col].fillna(mode_series[0])
+        else:
+            df[col] = df[col].fillna('Unknown')
+df = df.drop_duplicates()
+for col in df.select_dtypes(include=['object', 'string']).columns:
+    df[col] = df[col].str.strip()
+csv_string = df.to_csv(index=False)
+result = {'type': 'string', 'value': csv_string}
+2026-12-19 14:22:29 [INFO] Response generated successfully.
+2026-12-19 14:22:31 [INFO] 172.19.0.6 - - [19/Dec/2026 14:22:31] "GET /api/autoclean/B57814 HTTP/1.1" 200 -
+2026-12-19 14:33:31 [INFO] Question: You are a Data Cleaning Assistant.
+
+TASK: Clean the given CSV/DataFrame and return the CLEANED DATA as raw CSV (No explanation, No charts).
+
+=> First of all perform this step then go for Basic Cleaning: 
+-> Replace Dirty Values (case-insensitive) across all columns:
+  Replace these values (in any case variation like 'ERROR', 'Error', 'error', 'Unknown', 'UNKNOWN' etc.) with np.nan:
+
+BASIC CLEANING STEPS:
+
+1. Standardize Column Names:
+- Convert all column names to lowercase.
+- Replace spaces & special characters with underscores.
+
+2. Convert Data Types:
+- Convert numeric-looking strings to numbers.
+- Convert date strings to datetime.
+
+3. Handle Missing Values:
+- Drop columns with >50% missing values.
+- Fill nulls:
+  - Numerical Columns → Mean or Median.
+  - Categorical Columns → Mode.
+  - Datetime Columns → Forward Fill → Backward Fill.
+
+4. Remove Duplicates:
+- Drop fully duplicate rows.
+
+5. Final Step:
+- Strip spaces from strings.
+- STRICKLY - Beforing responding check all above steps properly even after performing on the dataset.
+- Return cleaned DataFrame as raw CSV in StringResponse, but don't create new file strickly.
+2026-12-19 14:33:31 [INFO] Running PandasAI with litellm LLM...
+2026-12-19 14:33:31 [INFO] Prompt ID: b27f4a07-166a-4950-bc3b-225f1ac003be
+2026-12-19 14:33:31 [INFO] Generating new code...
+2026-12-19 14:33:31 [INFO] Using Prompt: <tables>
+
+<table dialect="duckdb" table_name="table_70ce3fe93ed1ef8eb463131f521fb10b" columns="[{"name": "Student ID", "type": "float", "description": null, "expression": null, "alias": null}, {"name": "Age", "type": "float", "description": null, "expression": null, "alias": null}, {"name": "Gender", "type": "string", "description": null, "expression": null, "alias": null}, {"name": "Height", "type": "float", "description": null, "expression": null, "alias": null}, {"name": "Weight", "type": "float", "description": null, "expression": null, "alias": null}, {"name": "Blood Type", "type": "string", "description": null, "expression": null, "alias": null}, {"name": "BMI", "type": "float", "description": null, "expression": null, "alias": null}, {"name": "Temperature", "type": "float", "description": null, "expression": null, "alias": null}, {"name": "Heart Rate", "type": "float", "description": null, "expression": null, "alias": null}, {"name": "Blood Pressure", "type": "float", "description": null, "expression": null, "alias": null}, {"name": "Cholesterol", "type": "float", "description": null, "expression": null, "alias": null}, {"name": "Diabetes", "type": "string", "description": null, "expression": null, "alias": null}, {"name": "Smoking", "type": "string", "description": null, "expression": null, "alias": null}]" dimensions="200000x13">
+Student ID,Age,Gender,Height,Weight,Blood Type,BMI,Temperature,Heart Rate,Blood Pressure,Cholesterol,Diabetes,Smoking
+1.0,18.0,Female,161.7779242398216,72.35494708361182,O,27.64583507227044,,95.0,109.0,203.0,No,
+2.0,,Male,152.06915679450026,47.63094149562153,B,,98.71497675065052,93.0,104.0,163.0,No,No
+3.0,32.0,Female,182.5376635180374,55.74108278560672,A,16.729017143841244,98.26029301637767,76.0,130.0,216.0,Yes,No
+,30.0,Male,182.11286716257882,63.332207060725246,B,19.096041912040207,98.8396047202868,99.0,112.0,141.0,No,Yes
+5.0,23.0,Female,,46.23417252611334,O,,98.48000770873584,95.0,,231.0,No,No
+</table>
+
+
+</tables>
+
+The following functions have already been provided. Please use them as needed and do not redefine them.
+<function>
+def execute_sql_query(sql_query: str) -> pd.DataFrame
+    """This method connects to the database, executes the sql query and returns the dataframe"""
+</function>
+
+
+
+Update this initial code:
+```python
+# TODO: import the required dependencies
+import pandas as pd
+
+# Write code here
+
+# Declare result var: 
+type (possible values "string", "number", "dataframe", "plot"). Examples: { "type": "string", "value": f"The highest salary is {highest_salary}." } or { "type": "number", "value": 125 } or { "type": "dataframe", "value": pd.DataFrame({...}) } or { "type": "plot", "value": "temp_chart.png" }
+
+```
+
+
+
+### QUERY
+ You are a Data Cleaning Assistant.
+
+TASK: Clean the given CSV/DataFrame and return the CLEANED DATA as raw CSV (No explanation, No charts).
+
+=> First of all perform this step then go for Basic Cleaning: 
+-> Replace Dirty Values (case-insensitive) across all columns:
+  Replace these values (in any case variation like 'ERROR', 'Error', 'error', 'Unknown', 'UNKNOWN' etc.) with np.nan:
+
+BASIC CLEANING STEPS:
+
+1. Standardize Column Names:
+- Convert all column names to lowercase.
+- Replace spaces & special characters with underscores.
+
+2. Convert Data Types:
+- Convert numeric-looking strings to numbers.
+- Convert date strings to datetime.
+
+3. Handle Missing Values:
+- Drop columns with >50% missing values.
+- Fill nulls:
+  - Numerical Columns → Mean or Median.
+  - Categorical Columns → Mode.
+  - Datetime Columns → Forward Fill → Backward Fill.
+
+4. Remove Duplicates:
+- Drop fully duplicate rows.
+
+5. Final Step:
+- Strip spaces from strings.
+- STRICKLY - Beforing responding check all above steps properly even after performing on the dataset.
+- Return cleaned DataFrame as raw CSV in StringResponse, but don't create new file strickly.
+
+At the end, declare "result" variable as a dictionary of type and value in the following format:
+
+type (possible values "string", "number", "dataframe", "plot"). Examples: { "type": "string", "value": f"The highest salary is {highest_salary}." } or { "type": "number", "value": 125 } or { "type": "dataframe", "value": pd.DataFrame({...}) } or { "type": "plot", "value": "temp_chart.png" }
+
+
+
+Generate python code and return full updated code:
+
+### Note: Use only relevant table for query and do aggregation, sorting, joins and grouby through sql query
+2026-12-19 14:33:34 [INFO] HTTP Request: POST https://generativelanguage.googleapis.com/v1alpha/models/gemini-3.5-flash-lite:generateContent "HTTP/1.1 200 OK"
+2026-12-19 14:33:34 [INFO] Code Generated:
+import pandas as pd
+import numpy as np
+
+# Fetch the dataset from the database
+df = execute_sql_query("SELECT * FROM table_70ce3fe93ed1ef8eb463131f521fb10b")
+
+# Replace dirty values (case-insensitive) with NaN
+dirty_values = ['error', 'unknown', 'n/a', 'na', 'null', 'none', '?']
+df = df.replace(to_replace=[r'^\s*' + val + r'\s*$' for val in dirty_values], value=np.nan, regex=True)
+df = df.replace(to_replace=dirty_values, value=np.nan) # standard replacement just in case
+
+# 1. Standardize Column Names
+df.columns = (
+    df.columns.str.lower()
+    .str.strip()
+    .str.replace(r'[^a-z0-9]+', '_', regex=True)
+    .str.strip('_')
+)
+
+# 2. Convert Data Types
+for col in df.columns:
+    # Try converting to numeric
+    converted_num = pd.to_numeric(df[col], errors='coerce')
+    # If a good portion of non-null values successfully converted, apply numeric conversion
+    non_null_count = df[col].dropna().count()
+    if non_null_count > 0 and converted_num.dropna().count() / non_null_count > 0.5:
+        df[col] = converted_num
+    else:
+        # Try converting to datetime
+        try:
+            converted_dt = pd.to_datetime(df[col], errors='coerce')
+            if converted_dt.dropna().count() / non_null_count > 0.5:
+                df[col] = converted_dt
+        except Exception:
+            pass
+
+# 3. Handle Missing Values
+# Drop columns with >50% missing values
+threshold = len(df) * 0.5
+df = df.dropna(thresh=threshold, axis=1)
+
+# Fill remaining nulls
+for col in df.columns:
+    if pd.api.types.is_numeric_dtype(df[col]):
+        # Fill numerical with mean
+        df[col] = df[col].fillna(df[col].mean())
+    elif pd.api.types.is_datetime64_any_dtype(df[col]):
+        # Fill datetime with forward fill then backward fill
+        df[col] = df[col].ffill().bfill()
+        # If still null (e.g. all null column), fill with a default or drop, but here we can leave or fill with a dummy date if needed
+    else:
+        # Categorical columns -> Mode
+        mode_val = df[col].mode()
+        if not mode_val.empty:
+            df[col] = df[col].fillna(mode_val.iloc[0])
+        else:
+            df[col] = df[col].fillna("Unknown")
+
+# 4. Remove Duplicates
+df = df.drop_duplicates()
+
+# 5. Final Step: Strip spaces from strings
+for col in df.select_dtypes(include=['object', 'string']).columns:
+    df[col] = df[col].str.strip()
+
+# Convert cleaned DataFrame to raw CSV string
+csv_data = df.to_csv(index=False)
+
+# Declare result variable
+result = {
+    "type": "string",
+    "value": csv_data
+}
+2026-12-19 14:33:34 [INFO] Validating code requirements...
+2026-12-19 14:33:34 [INFO] Code validation successful.
+2026-12-19 14:33:34 [INFO] Cleaning the generated code...
+2026-12-19 14:33:34 [INFO] Executing code: import pandas as pd
+import numpy as np
+df = execute_sql_query('SELECT * FROM table_70ce3fe93ed1ef8eb463131f521fb10b')
+dirty_values = ['error', 'unknown', 'n/a', 'na', 'null', 'none', '?']
+df = df.replace(to_replace=[('^\\s*' + val + '\\s*$') for val in dirty_values], value=np.nan, regex=True)
+df = df.replace(to_replace=dirty_values, value=np.nan)
+df.columns = df.columns.str.lower().str.strip().str.replace('[^a-z0-9]+', '_', regex=True).str.strip('_')
+for col in df.columns:
+    converted_num = pd.to_numeric(df[col], errors='coerce')
+    non_null_count = df[col].dropna().count()
+    if non_null_count > 0 and converted_num.dropna().count() / non_null_count > 0.5:
+        df[col] = converted_num
+    else:
+        try:
+            converted_dt = pd.to_datetime(df[col], errors='coerce')
+            if converted_dt.dropna().count() / non_null_count > 0.5:
+                df[col] = converted_dt
+        except Exception:
+            pass
+threshold = len(df) * 0.5
+df = df.dropna(thresh=threshold, axis=1)
+for col in df.columns:
+    if pd.api.types.is_numeric_dtype(df[col]):
+        df[col] = df[col].fillna(df[col].mean())
+    elif pd.api.types.is_datetime64_any_dtype(df[col]):
+        df[col] = df[col].ffill().bfill()
+    else:
+        mode_val = df[col].mode()
+        if not mode_val.empty:
+            df[col] = df[col].fillna(mode_val.iloc[0])
+        else:
+            df[col] = df[col].fillna('Unknown')
+df = df.drop_duplicates()
+for col in df.select_dtypes(include=['object', 'string']).columns:
+    df[col] = df[col].str.strip()
+csv_data = df.to_csv(index=False)
+result = {'type': 'string', 'value': csv_data}
+2026-12-19 14:33:39 [INFO] Response generated successfully.
+2026-12-19 14:33:44 [INFO] 172.19.0.6 - - [19/Dec/2026 14:33:44] "GET /api/autoclean/B57814 HTTP/1.1" 200 -

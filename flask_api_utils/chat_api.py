@@ -1,6 +1,7 @@
 from flask import Flask, request 
 from flask_cors import CORS
 import pandasai as pai
+from pandasai_litellm.litellm import LiteLLM
 import os, pandas as pd
 from decouple import config
 import json, shutil
@@ -13,7 +14,11 @@ parent_dir = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.append(parent_dir)
 from utility.redis_utils import get_current_node
 
-pai.api_key.set("PAI-4e571b7d-528f-4954-927b-3ee59683b9ce")
+llm = LiteLLM(
+    model="gemini/gemini-3.5-flash-lite",
+    api_key= config("AGENT_API_KEY"),
+)
+pai.config.set({"llm": llm})
 
 app = Flask(__name__)
 CORS(app, origins="*")
